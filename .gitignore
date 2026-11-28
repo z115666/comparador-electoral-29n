@@ -1,0 +1,5 @@
+# Raw PDFs (~120 MB) are excluded; full-text index is served via fulltext-index.js (2.6 MB)
+pdfs/
+comparador-29n-portable.html
+.DS_Store
+Thumbs.db

@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>29N · Comparador Electoral — España 2026</title>
+  <meta name="description" content="Consulta y compara de forma neutral los programas electorales de las elecciones generales de España del 29 de noviembre de 2026." />
+
+  <!-- Editorial & Technical Typography: Fraunces (expressive serif), DM Sans (warm humanist), IBM Plex Mono (journalistic metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            mono: ['IBM Plex Mono', 'ui-monospace', 'monospace']
+          },
+          colors: {
+            paper: {
+              DEFAULT: '#F5F1E8',
+              card: '#FBF9F4',
+              muted: '#EAE4D7'
+            },
+            ink: {
+              DEFAULT: '#161513',
+              soft: '#57534C',
+              faint: '#8A8479'
+            },
+            obsidian: {
+              DEFAULT: '#121210',
+              card: '#1A1A17',
+              muted: '#24231F'
+            },
+            vermilion: {
+              DEFAULT: '#D13B1F',
+              dark: '#EE5D40'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- PDF.js CDN (Mozilla) for 100% local full-text PDF indexing in browser -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+  <style>
+    :root {
+      --rule: rgba(22, 21, 19, 0.14);
+      --rule-strong: rgba(22, 21, 19, 0.85);
+    }
+    .dark {
+      --rule: rgba(242, 238, 229, 0.14);
+      --rule-strong: rgba(242, 238, 229, 0.85);
+    }
+
+    /* Subtle tactile newsprint grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .rule-b { border-bottom: 1px solid var(--rule); }
+    .rule-t { border-top: 1px solid var(--rule); }
+    .rule-all { border: 1px solid var(--rule); }
+    .rule-strong-b { border-bottom: 2px solid var(--rule-strong); }
+
+    .ink-shadow {
+      box-shadow: 3px 3px 0 0 rgba(22, 21, 19, 0.9);
+    }
+    .dark .ink-shadow {
+      box-shadow: 3px 3px 0 0 rgba(242, 238, 229, 0.22);
+    }
+    .ink-shadow-sm {
+      box-shadow: 2px 2px 0 0 rgba(22, 21, 19, 0.85);
+    }
+    .dark .ink-shadow-sm {
+      box-shadow: 2px 2px 0 0 rgba(242, 238, 229, 0.22);
+    }
+
+    mark.search-hit {
+      background-color: #FDE047;
+      color: #161513;
+      padding: 0 0.2rem;
+      border-bottom: 2px solid #161513;
+      font-weight: 600;
+    }
+    .dark mark.search-hit {
+      background-color: #CA8A04;
+      color: #121210;
+      border-bottom-color: #FDE047;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+
+  <!-- Prevent dark-mode flash -->
+  <script>
+    (function () {
+      try {
+        const stored = localStorage.getItem('comparador29n-theme');
+        if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-paper text-ink dark:bg-obsidian dark:text-[#F2EEE5] antialiased min-h-screen flex flex-col transition-colors duration-200 selection:bg-vermilion selection:text-white">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-ink focus:text-paper focus:font-mono focus:text-xs">
+    Saltar al contenido principal
+  </a>
+
+  <!-- Dateline Editorial Strip -->
+  <div class="rule-b bg-paper-card/70 dark:bg-obsidian-card/70">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 py-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft dark:text-[#A8A296]">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 text-vermilion dark:text-vermilion-dark font-semibold">
+          <span class="w-1.5 h-1.5 rounded-full bg-vermilion dark:bg-vermilion-dark"></span>
+          EDICIÓN 29N · 2026
+        </span>
+        <span class="hidden sm:inline opacity-40">/</span>
+        <span class="hidden sm:inline">ELECCIONES GENERALES · ESPAÑA</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span>18 FORMACIONES · 10 EJES</span>
+        <span class="hidden md:inline opacity-40">/</span>
+        <span class="hidden md:inline">COBERTURA NEUTRAL</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Masthead & Navigation -->
+  <header class="sticky top-0 z-40 bg-paper/95 dark:bg-obsidian/95 backdrop-blur-md rule-strong-b">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex items-center justify-between gap-4 py-3.5 sm:py-4">
+        <!-- Editorial Masthead Brand -->
+        <div class="flex items-baseline gap-3 min-w-0">
+          <h1 class="font-serif font-bold text-2xl sm:text-3xl tracking-tight leading-none text-ink dark:text-[#F2EEE5] truncate">
+            Comparador <em class="italic font-normal text-vermilion dark:text-vermilion-dark">29N</em>
+          </h1>
+          <span class="hidden xl:inline font-mono text-[11px] uppercase tracking-widest text-ink-faint dark:text-[#8E887C]">
+            Archivo de programas · 2026
+          </span>
+        </div>
+
+        <!-- Primary Navigation (Editorial Underline Tabs) -->
+        <nav aria-label="Vistas principales" class="hidden md:flex items-center gap-5" role="tablist">
+          <button type="button" role="tab" data-view="compare" aria-selected="true"
+            class="nav-tab relative py-2 font-sans text-sm font-semibold tracking-tight transition-colors">
+            <span class="font-mono text-[11px] opacity-50 mr-1">01</span>Comparador
+          </button>
+          <button type="button" role="tab" data-view="tracker" aria-selected="false"
+            class="nav-tab relative py-2 font-sans text-sm font-semibold tracking-tight transition-colors">
+            <span class="font-mono text-[11px] opacity-50 mr-1">02</span>¿Qué dicen de…?
+          </button>
+          <button type="button" role="tab" data-view="directory" aria-selected="false"
+            class="nav-tab relative py-2 font-sans text-sm font-semibold tracking-tight transition-colors">
+            <span class="font-mono text-[11px] opacity-50 mr-1">03</span>Partidos
+          </button>
+          <button type="button" role="tab" data-view="quiz" aria-selected="false"
+            class="nav-tab relative py-2 font-sans text-sm font-semibold tracking-tight transition-colors">
+            <span class="font-mono text-[11px] opacity-50 mr-1">04</span>Test
+          </button>
+          <button type="button" role="tab" data-view="polls" aria-selected="false"
+            class="nav-tab relative py-2 font-sans text-sm font-semibold tracking-tight transition-colors">
+            <span class="font-mono text-[11px] opacity-50 mr-1">05</span>Encuestas &amp; Modelo
+          </button>
+        </nav>
+
+        <!-- Tactile Theme Switch -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="theme-toggle" type="button" aria-label="Cambiar entre modo papel claro y tinta oscura"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rule-all bg-paper-card dark:bg-obsidian-card hover:bg-paper-muted dark:hover:bg-obsidian-muted font-mono text-[11px] uppercase tracking-wider text-ink dark:text-[#F2EEE5] transition-colors">
+            <i data-lucide="moon" class="w-3.5 h-3.5 block dark:hidden"></i>
+            <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:block"></i>
+            <span class="hidden sm:inline dark:hidden">Noche</span>
+            <span class="hidden sm:dark:inline">Papel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Tabs -->
+      <nav aria-label="Vistas principales móvil" class="flex md:hidden items-center gap-4 pb-2.5 overflow-x-auto no-scrollbar rule-t pt-2" role="tablist">
+        <button type="button" role="tab" data-view="compare" aria-selected="true"
+          class="nav-tab relative py-1 text-xs font-semibold whitespace-nowrap transition-colors">
+          <span class="font-mono text-[10px] opacity-50 mr-1">01</span>Comparador
+        </button>
+        <button type="button" role="tab" data-view="tracker" aria-selected="false"
+          class="nav-tab relative py-1 text-xs font-semibold whitespace-nowrap transition-colors">
+          <span class="font-mono text-[10px] opacity-50 mr-1">02</span>¿Qué dicen?
+        </button>
+        <button type="button" role="tab" data-view="directory" aria-selected="false"
+          class="nav-tab relative py-1 text-xs font-semibold whitespace-nowrap transition-colors">
+          <span class="font-mono text-[10px] opacity-50 mr-1">03</span>Partidos
+        </button>
+        <button type="button" role="tab" data-view="quiz" aria-selected="false"
+          class="nav-tab relative py-1 text-xs font-semibold whitespace-nowrap transition-colors">
+          <span class="font-mono text-[10px] opacity-50 mr-1">04</span>Test
+        </button>
+        <button type="button" role="tab" data-view="polls" aria-selected="false"
+          class="nav-tab relative py-1 text-xs font-semibold whitespace-nowrap transition-colors">
+          <span class="font-mono text-[10px] opacity-50 mr-1">05</span>Encuestas
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="flex-1 max-w-[1380px] w-full mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
+
+    <!-- ========================================================= -->
+    <!-- VIEW 1: SIDE-BY-SIDE COMPARATOR                           -->
+    <!-- ========================================================= -->
+    <section id="view-compare" class="view-section space-y-8" aria-label="Comparador lado a lado">
+      <!-- Editorial Lead & Party Selection Ledger -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 pb-8 rule-b">
+        <div class="lg:col-span-4 space-y-3">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-vermilion dark:text-vermilion-dark font-semibold">
+            Mesa de lectura comparada
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight leading-[1.08] text-ink dark:text-[#F2EEE5]">
+            Enfrenta programas, <em class="italic font-normal">sin ruido.</em>
+          </h2>
+          <p class="text-sm text-ink-soft dark:text-[#A8A296] leading-relaxed">
+            Elige entre 2 y 4 formaciones —estatales, autonómicas o extraparlamentarias— y contrasta sus propuestas verificadas del 29N en diez ámbitos clave.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-2">
+            <span id="selected-count-badge" class="font-mono text-xs font-semibold px-2.5 py-1 bg-ink text-paper dark:bg-[#F2EEE5] dark:text-obsidian">
+              4 / 4 EN MESA
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-8 bg-paper-card dark:bg-obsidian-card rule-all p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 rule-b">
+            <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft dark:text-[#A8A296]">
+              Selección rápida
+            </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-preset="principales" class="preset-btn px-2.5 py-1 font-mono text-[11px] rule-all bg-paper dark:bg-obsidian hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors">
+                PP·PSOE·Vox·FA
+              </button>
+              <button type="button" data-preset="izquierdas" class="preset-btn px-2.5 py-1 font-mono text-[11px] rule-all bg-paper dark:bg-obsidian hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors">
+                Izquierdas
+              </button>
+              <button type="button" data-preset="derechas-centro" class="preset-btn px-2.5 py-1 font-mono text-[11px] rule-all bg-paper dark:bg-obsidian hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors">
+                Derechas y D21
+              </button>
+              <button type="button" data-preset="extraparlamentarios" class="preset-btn px-2.5 py-1 font-mono text-[11px] rule-all bg-paper dark:bg-obsidian hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors">
+                Sin escaño
+              </button>
+            </div>
+          </div>
+
+          <!-- Party Chips Grouped by Scope -->
+          <div id="party-selector-groups" class="space-y-3.5"></div>
+        </div>
+      </div>
+
+      <!-- Editorial Search Strip -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 rule-b">
+        <div class="relative flex-1 max-w-xl">
+          <i data-lucide="search" class="w-4 h-4 text-ink-faint absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="compare-search" type="search" autocomplete="off"
+            placeholder="Buscar palabra clave en programas (alquiler, IRPF, OTAN, 32 horas, nuclear…)"
+            class="w-full pl-7 pr-8 py-2 bg-transparent border-b-2 border-ink/25 dark:border-[#F2EEE5]/25 focus:border-vermilion dark:focus:border-vermilion-dark text-sm sm:text-base text-ink dark:text-[#F2EEE5] placeholder-ink-faint dark:placeholder-[#7A756B] focus:outline-none transition-colors" />
+          <button id="clear-compare-search" type="button" aria-label="Limpiar búsqueda"
+            class="hidden absolute right-1 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink dark:hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:items-end gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-ink-faint mr-1">Índices:</span>
+            <button type="button" data-keyword="alquiler" class="kw-pill px-2 py-0.5 font-mono text-[11px] rule-all hover:border-vermilion hover:text-vermilion dark:hover:text-vermilion-dark transition-colors">alquiler</button>
+            <button type="button" data-keyword="IRPF" class="kw-pill px-2 py-0.5 font-mono text-[11px] rule-all hover:border-vermilion hover:text-vermilion dark:hover:text-vermilion-dark transition-colors">IRPF</button>
+            <button type="button" data-keyword="OTAN" class="kw-pill px-2 py-0.5 font-mono text-[11px] rule-all hover:border-vermilion hover:text-vermilion dark:hover:text-vermilion-dark transition-colors">OTAN</button>
+            <button type="button" data-keyword="32 horas" class="kw-pill px-2 py-0.5 font-mono text-[11px] rule-all hover:border-vermilion hover:text-vermilion dark:hover:text-vermilion-dark transition-colors">32 horas</button>
+            <button type="button" data-keyword="nuclear" class="kw-pill px-2 py-0.5 font-mono text-[11px] rule-all hover:border-vermilion hover:text-vermilion dark:hover:text-vermilion-dark transition-colors">nuclear</button>
+            <button type="button" data-keyword="IPC" class="kw-pill px-2 py-0.5 font-mono text-[11px] rule-all hover:border-vermilion hover:text-vermilion dark:hover:text-vermilion-dark transition-colors">IPC</button>
+          </div>
+          <div id="search-status" aria-live="polite" class="font-mono text-[11px] text-ink-soft dark:text-[#A8A296]"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Category Horizontal Strip -->
+      <div id="mobile-category-bar" class="flex lg:hidden items-center gap-2 overflow-x-auto pb-2 no-scrollbar" aria-label="Filtrar por temática"></div>
+
+      <!-- Main Comparator Layout: Editorial Index Sidebar + Broadsheet Columns -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <aside class="hidden lg:block lg:col-span-3 sticky top-24">
+          <div class="pr-4">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint dark:text-[#8E887C] pb-2.5 mb-2 rule-b">
+              Índice temático (10)
+            </h3>
+            <nav id="desktop-category-nav" class="space-y-0.5" aria-label="Temáticas del programa"></nav>
+          </div>
+        </aside>
+
+        <div id="comparison-container" class="lg:col-span-9 space-y-12"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 2: GLOBAL TOPIC TRACKER ("¿QUÉ DICE CADA PARTIDO?")  -->
+    <!-- ========================================================= -->
+    <section id="view-tracker" class="view-section hidden space-y-8" aria-label="Buscador global por tema o palabra">
+      <div class="pb-7 rule-b space-y-5">
+        <div class="max-w-3xl space-y-2">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-vermilion dark:text-vermilion-dark font-semibold">
+            Rastreador transversal · 18 formaciones a la vez
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-ink dark:text-[#F2EEE5]">
+            ¿Qué dice cada partido sobre <em class="italic font-normal">cualquier tema?</em>
+          </h2>
+          <p class="text-sm text-ink-soft dark:text-[#A8A296] leading-relaxed">
+            Busca una palabra o debate concreto —como <strong>toros</strong>, <strong>feminismo</strong>, <strong>okupación</strong>, <strong>nuclear</strong> o <strong>OTAN</strong>— y consulta al instante la posición de todos los partidos (con expansión automática de sinónimos).
+          </p>
+        </div>
+
+        <!-- Big Editorial Search Input -->
+        <div class="relative max-w-2xl">
+          <i data-lucide="search" class="w-5 h-5 text-vermilion dark:text-vermilion-dark absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="tracker-search" type="search" autocomplete="off"
+            placeholder="Escribe un tema: toros, feminismo, alquiler, okupación, corrupción, OTAN…"
+            class="w-full pl-8 pr-10 py-3 bg-transparent border-b-2 border-ink dark:border-[#F2EEE5] focus:border-vermilion dark:focus:border-vermilion-dark font-serif text-lg sm:text-2xl text-ink dark:text-[#F2EEE5] placeholder-ink-faint dark:placeholder-[#7A756B] focus:outline-none transition-colors" />
+          <button id="clear-tracker-search" type="button" aria-label="Limpiar búsqueda"
+            class="hidden absolute right-1 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink dark:hover:text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Popular Topic Chips -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider text-ink-faint mr-1">Temas frecuentes:</span>
+          <button type="button" data-tracker-topic="toros" class="tracker-pill px-3 py-1 font-mono text-xs rule-all bg-paper-card dark:bg-obsidian-card hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors">toros</button>
+          <button type="button" data-tracker-topic="feminismo" class="tracker-pill px-3 py-1 font-mono text-xs rule-all bg-paper-card dark:bg-obsidian-card hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors">feminismo</button>
+          <button type="button" data-tracker-topic="okupación" class="tracker-pill px-3 py-1 font-mono text-xs rule-all bg-paper-card dark:bg-obsidian-card hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors">okupación</button>
+          <button type="button" data-tracker-topic="alquiler" class="tracker-pill px-3 py-1 font-mono text-xs rule-all bg-paper-card dark:bg-obsidian-card hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors">alquiler</button>
+          <button type="button" data-tracker-topic="nuclear" class="tracker-pill px-3 py-1 font-mono text-xs rule-all bg-paper-card dark:bg-obsidian-card hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors">nuclear</button>
+          <button type="button" data-tracker-topic="OTAN" class="tracker-pill px-3 py-1 font-mono text-xs rule-all bg-paper-card dark:bg-obsidian-card hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors">OTAN</button>
+          <button type="button" data-tracker-topic="corrupción" class="tracker-pill px-3 py-1 font-mono text-xs rule-all bg-paper-card dark:bg-obsidian-card hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors">corrupción</button>
+          <button type="button" data-tracker-topic="campo" class="tracker-pill px-3 py-1 font-mono text-xs rule-all bg-paper-card dark:bg-obsidian-card hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors">campo</button>
+          <button type="button" data-tracker-topic="lenguas" class="tracker-pill px-3 py-1 font-mono text-xs rule-all bg-paper-card dark:bg-obsidian-card hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors">lenguas</button>
+          <button type="button" data-tracker-topic="impuestos" class="tracker-pill px-3 py-1 font-mono text-xs rule-all bg-paper-card dark:bg-obsidian-card hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors">impuestos</button>
+        </div>
+
+        <!-- Full-Text Official PDF Indexer Panel -->
+        <div class="bg-paper-card dark:bg-obsidian-card rule-all p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider font-semibold text-ink dark:text-[#F2EEE5]">
+                  Búsqueda sobre PDFs oficiales completos
+                </span>
+                <span id="pdf-index-badge" class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 bg-paper-muted dark:bg-obsidian-muted text-ink-soft dark:text-[#A8A296]">
+                  0 PDFs indexados
+                </span>
+              </div>
+              <p class="text-xs text-ink-soft dark:text-[#A8A296]">
+                Los <strong>14 programas oficiales</strong> (1.157 páginas) ya vienen pre-indexados en texto completo. También puedes añadir PDFs adicionales desde tu equipo para buscar citas literales con número de página.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 bg-ink text-paper dark:bg-[#F2EEE5] dark:text-obsidian hover:bg-vermilion dark:hover:bg-vermilion-dark dark:hover:text-white font-mono text-[11px] uppercase tracking-wider font-semibold transition-colors ink-shadow-sm">
+                <i data-lucide="folder-open" class="w-3.5 h-3.5"></i>
+                <span>Indexar carpeta pdfs/</span>
+                <input id="pdf-folder-input" type="file" webkitdirectory multiple accept=".pdf" class="hidden" />
+              </label>
+
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rule-all bg-paper dark:bg-obsidian hover:border-ink dark:hover:border-[#F2EEE5] font-mono text-[11px] uppercase tracking-wider transition-colors">
+                <i data-lucide="file-plus" class="w-3.5 h-3.5"></i>
+                <span>Añadir PDFs</span>
+                <input id="pdf-files-input" type="file" multiple accept=".pdf" class="hidden" />
+              </label>
+
+              <button id="pdf-export-index-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rule-all bg-paper dark:bg-obsidian hover:border-vermilion hover:text-vermilion font-mono text-[11px] uppercase tracking-wider font-semibold transition-colors" title="Descargar archivo ligero fulltext-index.js para subir a GitHub Pages">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Exportar índice</span>
+              </button>
+
+              <button id="pdf-clear-cache-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-2.5 py-2 rule-all font-mono text-[11px] uppercase tracking-wider text-ink-faint hover:text-vermilion transition-colors" title="Vaciar índice local de PDFs">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Indexing Progress Bar -->
+          <div id="pdf-progress-wrap" class="hidden space-y-1.5 pt-2 rule-t">
+            <div class="flex items-center justify-between font-mono text-[11px] text-ink-soft dark:text-[#A8A296]">
+              <span id="pdf-progress-label">Procesando PDF…</span>
+              <span id="pdf-progress-pct">0%</span>
+            </div>
+            <div class="w-full h-1.5 bg-paper-muted dark:bg-obsidian-muted overflow-hidden">
+              <div id="pdf-progress-bar" class="h-full bg-vermilion dark:bg-vermilion-dark transition-all duration-150" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Indexed Parties Pills -->
+          <div id="pdf-indexed-list" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Scope filter + Active synonyms indicator -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
+          <div id="tracker-scope-tabs" class="flex flex-wrap items-center gap-2"></div>
+          <div id="tracker-meta" aria-live="polite" class="font-mono text-xs text-ink-soft dark:text-[#A8A296]"></div>
+        </div>
+      </div>
+
+      <!-- Tracker Results -->
+      <div id="tracker-results" class="space-y-6"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: ALL PARTIES DIRECTORY                             -->
+    <!-- ========================================================= -->
+    <section id="view-directory" class="view-section hidden space-y-8" aria-label="Directorio de todos los partidos">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pb-6 rule-b items-end">
+        <div class="md:col-span-7 space-y-2">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-vermilion dark:text-vermilion-dark font-semibold">
+            Archivo completo · 18 candidaturas
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-ink dark:text-[#F2EEE5]">
+            Todos los partidos del <em class="italic font-normal">29N</em>
+          </h2>
+          <p class="text-sm text-ink-soft dark:text-[#A8A296]">
+            Despliega cada formación para consultar su síntesis ideológica neutral, programa por temáticas y documento de referencia.
+          </p>
+        </div>
+
+        <div class="md:col-span-5">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-ink-faint absolute left-0 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="directory-search" type="search" autocomplete="off"
+              placeholder="Filtrar partido, candidato o propuesta…"
+              class="w-full pl-7 pr-4 py-2 bg-transparent border-b-2 border-ink/25 dark:border-[#F2EEE5]/25 focus:border-vermilion dark:focus:border-vermilion-dark text-sm text-ink dark:text-[#F2EEE5] placeholder-ink-faint focus:outline-none transition-colors" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Scope Filter Tabs -->
+      <div id="directory-scope-tabs" class="flex flex-wrap items-center gap-2"></div>
+
+      <!-- Accordions List -->
+      <div id="directory-list" class="divide-y divide-[var(--rule)] rule-t rule-b"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 3: AFFINITY QUIZ (10 / 20 / 30 + x2 + BREAKDOWN)     -->
+    <!-- ========================================================= -->
+    <section id="view-quiz" class="view-section hidden space-y-8" aria-label="Test de afinidad electoral">
+      <!-- Editorial Quiz Header & Depth Controls -->
+      <div class="pb-7 rule-b space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-vermilion dark:text-vermilion-dark font-semibold">
+              Cuestionario anonimizado · Cálculo transparente
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-ink dark:text-[#F2EEE5]">
+              Test de afinidad <em class="italic font-normal">programática</em>
+            </h2>
+            <p class="text-sm text-ink-soft dark:text-[#A8A296] leading-relaxed">
+              Elige entre 10, 20 o 30 afirmaciones sin siglas. Puedes otorgar <strong>doble peso (★ x2)</strong> a los temas decisivos para ti u <strong>omitir</strong> los que no influyan en tu voto.
+            </p>
+          </div>
+
+          <button id="quiz-reset-btn" type="button"
+            class="self-start lg:self-end inline-flex items-center gap-2 px-3.5 py-2 rule-all bg-paper-card dark:bg-obsidian-card hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian font-mono text-xs uppercase tracking-wider transition-colors">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reiniciar</span>
+          </button>
+        </div>
+
+        <!-- Depth Selector (10 / 20 / 30) & View Mode -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-4 rule-t items-center">
+          <div class="lg:col-span-8 flex flex-wrap items-center gap-2" role="group" aria-label="Profundidad del test">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-ink-faint mr-1">Profundidad:</span>
+            <button type="button" data-quiz-depth="10" class="quiz-depth-btn px-3.5 py-2 font-mono text-xs transition-all">
+              10 · Rápido
+            </button>
+            <button type="button" data-quiz-depth="20" class="quiz-depth-btn px-3.5 py-2 font-mono text-xs transition-all">
+              20 · Equilibrado
+            </button>
+            <button type="button" data-quiz-depth="30" class="quiz-depth-btn px-3.5 py-2 font-mono text-xs transition-all">
+              30 · Completo
+            </button>
+          </div>
+
+          <div class="lg:col-span-4 flex lg:justify-end items-center gap-2" role="group" aria-label="Formato de lectura">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-ink-faint">Vista:</span>
+            <div class="inline-flex rule-all bg-paper-card dark:bg-obsidian-card">
+              <button type="button" data-quiz-layout="step" class="quiz-layout-btn inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors">
+                <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                <span>Tarjeta</span>
+              </button>
+              <button type="button" data-quiz-layout="list" class="quiz-layout-btn inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors">
+                <i data-lucide="list" class="w-3.5 h-3.5"></i>
+                <span>Lista</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Progress Line -->
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-ink-soft dark:text-[#A8A296]">
+            <span id="quiz-progress-text">0 de 10 respondidas</span>
+            <div class="flex items-center gap-4">
+              <span id="quiz-priority-count" class="text-vermilion dark:text-vermilion-dark font-semibold hidden"></span>
+              <span id="quiz-progress-pct" class="font-semibold text-ink dark:text-[#F2EEE5]">0%</span>
+            </div>
+          </div>
+          <div class="w-full h-1.5 bg-paper-muted dark:bg-obsidian-muted overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-vermilion dark:bg-vermilion-dark transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="quiz-questions-container" class="space-y-4"></div>
+
+      <!-- Action Strip -->
+      <div id="quiz-actions-bar" class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 bg-paper-card dark:bg-obsidian-card rule-all">
+        <p id="quiz-actions-hint" class="text-xs sm:text-sm text-ink-soft dark:text-[#A8A296] max-w-xl">
+          Las preguntas marcadas como <em>Omitir</em> salen del cálculo. Puedes ver tus resultados en cualquier momento y desplegar el desglose exacto de cada partido.
+        </p>
+        <button id="quiz-submit-btn" type="button"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-ink text-paper dark:bg-[#F2EEE5] dark:text-obsidian hover:bg-vermilion dark:hover:bg-vermilion-dark dark:hover:text-white font-mono text-xs uppercase tracking-widest font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed ink-shadow-sm">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Calcular coincidencias</span>
+        </button>
+      </div>
+
+      <!-- Quiz Results Container -->
+      <div id="quiz-results-container" class="hidden space-y-6"></div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- VIEW 5: POLLS & MONTE CARLO PROBABILISTIC INFERENCE       -->
+    <!-- ========================================================= -->
+    <section id="view-polls" class="view-section hidden space-y-10" aria-label="Encuestas e inferencia probabilística 29N">
+      <!-- Editorial Header & Legal Notice -->
+      <div class="pb-7 rule-b space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="space-y-2 max-w-3xl">
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-vermilion dark:text-vermilion-dark font-semibold">
+              Cierre demoscópico LOREG · 23 nov 2026 · 10.000 simulaciones Monte Carlo
+            </p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight leading-tight text-ink dark:text-[#F2EEE5]">
+              Encuestas e inferencia <em class="italic font-normal">probabilística</em>
+            </h2>
+            <p class="text-sm text-ink-soft dark:text-[#A8A296] leading-relaxed">
+              Cruce de las principales casas encuestadoras publicadas antes del apagón legal del 24N (GAD3, Sigma Dos, SocioMétrica, NC Report, 40dB y CIS) junto a un modelo bayesiano de 10.000 simulaciones con error correlacionado histórico.
+            </p>
+          </div>
+          <button id="polls-rerun-btn" type="button"
+            class="self-start lg:self-end inline-flex items-center gap-2 px-4 py-2.5 bg-ink text-paper dark:bg-[#F2EEE5] dark:text-obsidian hover:bg-vermilion dark:hover:bg-vermilion-dark dark:hover:text-white font-mono text-xs uppercase tracking-wider font-semibold transition-colors ink-shadow-sm">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Re-simular (10.000)</span>
+          </button>
+        </div>
+
+        <!-- Model Sensitivity Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 rule-t">
+          <div class="bg-paper-card dark:bg-obsidian-card rule-all p-4 flex items-center justify-between gap-4">
+            <div>
+              <p class="font-mono text-[11px] uppercase tracking-wider font-semibold text-ink dark:text-[#F2EEE5]">
+                Incluir CIS en el promedio bayesiano
+              </p>
+              <p class="text-xs text-ink-soft dark:text-[#A8A296] mt-0.5">
+                El CIS discrepa ~9,7 pts respecto a las encuestadoras privadas. Activa o desactiva para ver su impacto.
+              </p>
+            </div>
+            <button id="polls-cis-toggle" type="button" aria-pressed="true"
+              class="px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider font-semibold border shrink-0 transition-colors">
+              Incluido
+            </button>
+          </div>
+
+          <div class="bg-paper-card dark:bg-obsidian-card rule-all p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="polls-sigma-slider" class="font-mono text-[11px] uppercase tracking-wider font-semibold text-ink dark:text-[#F2EEE5]">
+                Error sistémico demoscópico (σ)
+              </label>
+              <span id="polls-sigma-label" class="font-mono text-xs font-semibold text-vermilion dark:text-vermilion-dark">±2,4% (Histórico España)</span>
+            </div>
+            <input id="polls-sigma-slider" type="range" min="1.2" max="4.0" step="0.2" value="2.4"
+              class="w-full accent-[#D13B1F] cursor-pointer" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Monte Carlo Scenario Probabilities + SVG Hemicycle -->
+      <div id="polls-inference-container" class="space-y-8"></div>
+
+      <!-- Published Polls Table -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 rule-strong-b">
+          <h3 class="font-serif text-2xl font-semibold text-ink dark:text-[#F2EEE5]">
+            Últimos sondeos publicados (antes del apagón legal)
+          </h3>
+          <span class="font-mono text-[11px] uppercase tracking-wider text-ink-faint">
+            Mayoría absoluta: 176 / 350 escaños
+          </span>
+        </div>
+        <div id="polls-table-container" class="overflow-x-auto bg-paper-card dark:bg-obsidian-card rule-all"></div>
+      </div>
+
+      <!-- Methodological Transparency Box -->
+      <div class="p-5 bg-paper-card dark:bg-obsidian-card rule-all space-y-2 text-xs text-ink-soft dark:text-[#A8A296] leading-relaxed">
+        <p class="font-mono text-[11px] uppercase tracking-wider font-semibold text-ink dark:text-[#F2EEE5]">
+          Nota metodológica (Inferencia probabilística)
+        </p>
+        <p>
+          El simulador ejecuta <strong>10.000 extracciones Monte Carlo</strong> combinando (1) un error sistémico correlacionado de bloque (calibrado al error histórico de las encuestas en elecciones generales españolas, ~2,4 pts), (2) error muestral idiosincrásico por partido y (3) elasticidades empíricas de conversión voto→escaño bajo el sistema D'Hondt en las 52 circunscripciones (ajustado a 350 escaños exactos en cada iteración). Entre 40 y 50 escaños se disputan por márgenes estrechos. <strong>Ningún modelo probabilístico predice certezas: cuantifica distribuciones de probabilidad bajo los datos disponibles al 23N.</strong>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Colophon Footer -->
+  <footer class="mt-16 rule-t bg-paper-card/80 dark:bg-obsidian-card/80">
+    <div class="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-10 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="space-y-1 max-w-2xl">
+        <p class="font-serif font-semibold text-base text-ink dark:text-[#F2EEE5]">
+          Comparador Electoral <em class="italic font-normal text-vermilion dark:text-vermilion-dark">29N</em> · España 2026
+        </p>
+        <p class="text-xs text-ink-soft dark:text-[#A8A296] leading-relaxed">
+          Herramienta cívica e informativa de carácter estrictamente neutral. Las propuestas reflejan síntesis periodísticas de los programas y documentos marco públicos de cada formación y no constituyen recomendación de voto.
+        </p>
+      </div>
+      <span class="font-mono text-[11px] uppercase tracking-widest text-ink-faint dark:text-[#8E887C] shrink-0">
+        Actualizado · 27·11·2026
+      </span>
+    </div>
+  </footer>
+
+  <!-- Editorial Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 max-w-sm translate-y-4 opacity-0 pointer-events-none transition-all duration-200 bg-ink text-paper dark:bg-[#F2EEE5] dark:text-obsidian px-4 py-3 text-xs sm:text-sm font-medium flex items-center gap-2.5 ink-shadow">
+    <i data-lucide="info" class="w-4 h-4 shrink-0 text-vermilion dark:text-vermilion-dark"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="fulltext-index.js" onerror="window.PRELOADED_PDF_INDEX=null"></script>
+  <script src="app.js"></script>
+</body>
+</html>
