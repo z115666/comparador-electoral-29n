@@ -914,6 +914,92 @@
     });
   }
 
+  function buildPdfPageUrl(baseUrl, pageNum) {
+    if (!baseUrl) return '#';
+    const clean = baseUrl.split('#')[0];
+    if (clean.toLowerCase().endsWith('.pdf')) {
+      return `${clean}#page=${pageNum}`;
+    }
+    return baseUrl;
+  }
+
+  // Reader modal state
+  const readerState = { partyId: null, pageNum: 1, terms: [] };
+
+  function openPageReader(partyId, pageNum, terms) {
+    const modal = document.getElementById('page-reader-modal');
+    const party = getPartyById(partyId);
+    const doc = pdfIndexCache.get(partyId);
+    if (!modal || !party || !doc) return;
+
+    readerState.partyId = partyId;
+    readerState.pageNum = Math.max(1, Math.min(doc.pageCount, Number(pageNum) || 1));
+    readerState.terms = terms || expandTrackerTerms(state.trackerQuery);
+
+    const colorBar = document.getElementById('reader-color-bar');
+    const badge = document.getElementById('reader-party-badge');
+    const pageMeta = document.getElementById('reader-page-meta');
+    const titleEl = document.getElementById('reader-title');
+    const bodyEl = document.getElementById('reader-body');
+    const prevBtn = document.getElementById('reader-prev-page');
+    const nextBtn = document.getElementById('reader-next-page');
+    const pdfLink = document.getElementById('reader-open-pdf-link');
+    const pdfLabel = document.getElementById('reader-open-pdf-label');
+
+    if (colorBar) colorBar.style.backgroundColor = party.color;
+    if (badge) {
+      badge.textContent = party.siglas;
+      badge.style.backgroundColor = party.color;
+      badge.style.color = getContrastColor(party.color);
+    }
+    if (pageMeta) pageMeta.textContent = `PÁGINA ${readerState.pageNum} DE ${doc.pageCount}`;
+    if (titleEl) titleEl.textContent = `${party.nombre} — "${party.lemaPrograma}"`;
+
+    const pageObj = doc.pages.find((p) => p.page === readerState.pageNum);
+    if (bodyEl) {
+      if (pageObj && pageObj.text) {
+        // Split long extracted text into readable paragraphs around sentence breaks
+        const raw = pageObj.text;
+        const chunks = raw.split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ0-9•·\-])/).reduce((acc, sent) => {
+          if (acc.length === 0 || acc[acc.length - 1].length > 360) acc.push(sent);
+          else acc[acc.length - 1] += ' ' + sent;
+          return acc;
+        }, []);
+
+        bodyEl.innerHTML = chunks
+          .map((para) => `<p>${highlightMultipleTerms(para, readerState.terms)}</p>`)
+          .join('');
+      } else {
+        bodyEl.innerHTML = `<p class="font-mono text-xs text-ink-faint italic">Esta página (${readerState.pageNum}) no contiene texto extraíble (posible portada o imagen).</p>`;
+      }
+    }
+
+    if (prevBtn) prevBtn.disabled = readerState.pageNum <= 1;
+    if (nextBtn) nextBtn.disabled = readerState.pageNum >= doc.pageCount;
+    if (pdfLink) pdfLink.href = buildPdfPageUrl(party.pdfUrl, readerState.pageNum);
+    if (pdfLabel) pdfLabel.textContent = `Abrir PDF · pág. ${readerState.pageNum}`;
+
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    refreshIcons();
+
+    // Auto-scroll right to the first highlighted quote inside the page
+    requestAnimationFrame(() => {
+      const firstHit = bodyEl?.querySelector('mark.search-hit');
+      if (firstHit) {
+        firstHit.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (bodyEl) {
+        bodyEl.scrollTop = 0;
+      }
+    });
+  }
+
+  function closePageReader() {
+    const modal = document.getElementById('page-reader-modal');
+    if (modal) modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
   function renderTrackerView() {
     renderPdfIndexerStatus();
     renderTrackerScopeTabs();
@@ -1037,10 +1123,25 @@
                   ${visibleSnippets
                     .map(
                       (s) => `
-                      <li class="p-2.5 bg-paper dark:bg-obsidian rule-all space-y-1">
-                        <span class="font-mono text-[10px] uppercase tracking-wider text-vermilion dark:text-vermilion-dark font-semibold">
-                          Pág. ${s.page} / ${pdfDoc.pageCount}
-                        </span>
+                      <li class="p-3 bg-paper dark:bg-obsidian rule-all space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <span class="font-mono text-[10px] uppercase tracking-wider text-vermilion dark:text-vermilion-dark font-semibold">
+                            Pág. ${s.page} / ${pdfDoc.pageCount}
+                          </span>
+                          <div class="flex items-center gap-2">
+                            <button type="button" data-read-page="${party.id}" data-page-num="${s.page}"
+                              class="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 bg-ink text-paper dark:bg-[#F2EEE5] dark:text-obsidian hover:bg-vermilion dark:hover:bg-vermilion-dark dark:hover:text-white transition-colors font-semibold">
+                              <i data-lucide="book-open" class="w-3 h-3"></i>
+                              <span>Leer cita</span>
+                            </button>
+                            <a href="${escapeHtml(buildPdfPageUrl(party.pdfUrl, s.page))}" target="_blank" rel="noopener noreferrer"
+                              class="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-ink-soft dark:text-[#A8A296] hover:text-vermilion underline underline-offset-2"
+                              title="Abrir PDF oficial directamente en la página ${s.page}">
+                              <span>PDF p.${s.page}</span>
+                              <i data-lucide="external-link" class="w-2.5 h-2.5"></i>
+                            </a>
+                          </div>
+                        </div>
                         <p>${highlightMultipleTerms(s.text, terms)}</p>
                       </li>
                     `
@@ -1153,6 +1254,12 @@
         else expandedPdfParties.add(pid);
         renderTrackerView();
         refreshIcons();
+      });
+    });
+
+    resultsEl.querySelectorAll('[data-read-page]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openPageReader(btn.dataset.readPage, Number(btn.dataset.pageNum), terms);
       });
     });
   }
@@ -2422,6 +2529,26 @@
       renderPollsView();
       refreshIcons();
       showToast('10.000 nuevas simulaciones Monte Carlo completadas.');
+    });
+
+    // Page Reader Modal controls
+    document.getElementById('reader-close-btn')?.addEventListener('click', closePageReader);
+    document.getElementById('page-reader-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'page-reader-modal') closePageReader();
+    });
+    document.getElementById('reader-prev-page')?.addEventListener('click', () => {
+      if (readerState.partyId && readerState.pageNum > 1) {
+        openPageReader(readerState.partyId, readerState.pageNum - 1, readerState.terms);
+      }
+    });
+    document.getElementById('reader-next-page')?.addEventListener('click', () => {
+      const doc = readerState.partyId ? pdfIndexCache.get(readerState.partyId) : null;
+      if (doc && readerState.pageNum < doc.pageCount) {
+        openPageReader(readerState.partyId, readerState.pageNum + 1, readerState.terms);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePageReader();
     });
   }
 

@@ -661,6 +661,49 @@
     <span id="toast-message"></span>
   </div>
 
+  <!-- Full-Page PDF Context Reader Modal -->
+  <div id="page-reader-modal" role="dialog" aria-modal="true" aria-labelledby="reader-title"
+    class="hidden fixed inset-0 z-50 bg-ink/70 dark:bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-paper dark:bg-obsidian rule-all ink-shadow w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="h-1.5 w-full" id="reader-color-bar"></div>
+      <div class="p-4 sm:p-5 rule-b bg-paper-card dark:bg-obsidian-card flex items-start justify-between gap-4">
+        <div class="min-w-0 space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="reader-party-badge" class="px-2 py-0.5 font-mono text-xs font-bold"></span>
+            <span id="reader-page-meta" class="font-mono text-xs text-vermilion dark:text-vermilion-dark font-semibold"></span>
+          </div>
+          <h3 id="reader-title" class="font-serif font-semibold text-lg sm:text-xl text-ink dark:text-[#F2EEE5] truncate"></h3>
+        </div>
+        <button id="reader-close-btn" type="button" aria-label="Cerrar visor de página"
+          class="p-2 rule-all bg-paper dark:bg-obsidian hover:bg-ink hover:text-paper dark:hover:bg-[#F2EEE5] dark:hover:text-obsidian transition-colors shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="reader-body" class="flex-1 overflow-y-auto p-5 sm:p-7 text-sm sm:text-[15px] leading-relaxed text-ink/90 dark:text-[#E5E0D5] space-y-4"></div>
+
+      <div class="p-3.5 sm:p-4 rule-t bg-paper-card dark:bg-obsidian-card flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="reader-prev-page" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rule-all bg-paper dark:bg-obsidian font-mono text-xs uppercase tracking-wider disabled:opacity-35 hover:border-ink transition-colors">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>Pág. anterior</span>
+          </button>
+          <button id="reader-next-page" type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rule-all bg-paper dark:bg-obsidian font-mono text-xs uppercase tracking-wider disabled:opacity-35 hover:border-ink transition-colors">
+            <span>Pág. siguiente</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <a id="reader-open-pdf-link" href="#" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-ink text-paper dark:bg-[#F2EEE5] dark:text-obsidian hover:bg-vermilion dark:hover:bg-vermilion-dark dark:hover:text-white font-mono text-xs uppercase tracking-wider font-semibold transition-colors">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          <span id="reader-open-pdf-label">Abrir PDF en esta página</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
   <script src="data.js"></script>
   <script src="fulltext-index.js" onerror="window.PRELOADED_PDF_INDEX=null"></script>
